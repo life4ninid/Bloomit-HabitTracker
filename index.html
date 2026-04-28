@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bloomit 🌸 Habit Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- DECORATIONS -->
+<div class="deco-layer">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="floatie">🌸</div>
+  <div class="floatie">✿</div>
+  <div class="floatie">🌷</div>
+  <div class="floatie">💮</div>
+  <div class="floatie">🌺</div>
+  <div class="floatie">🪷</div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">✿</span>
+      <span class="logo-text">Bloomit</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-page="dashboard">🌸 Today</button>
+      <button class="nav-btn" data-page="habits">🌿 Habits</button>
+      <button class="nav-btn" data-page="stats">✨ Stats</button>
+    </nav>
+    <div class="header-date" id="hDate"></div>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- ══════════ DASHBOARD ══════════ -->
+<div class="page active" id="page-dashboard">
+
+  <div class="greeting-section reveal">
+    <div class="greeting-left">
+      <h1 class="greeting-title wave-text" id="gTitle">Good morning! 🌷</h1>
+      <p class="greeting-sub" id="gSub">You're doing amazing today!</p>
+    </div>
+    <div class="streak-badge reveal-scale">
+      <span class="streak-fire">🔥</span>
+      <span class="streak-num" id="sNum">0</span>
+      <span class="streak-lbl">day streak</span>
+    </div>
+  </div>
+
+  <!-- MOOD -->
+  <div class="mood-card reveal">
+    <div class="mood-title">How are you feeling today? 🌈</div>
+    <div class="mood-options">
+      <button class="mood-btn" data-mood="😄 Amazing">😄 Amazing</button>
+      <button class="mood-btn" data-mood="😊 Good">😊 Good</button>
+      <button class="mood-btn" data-mood="😐 Okay">😐 Okay</button>
+      <button class="mood-btn" data-mood="😔 Meh">😔 Meh</button>
+      <button class="mood-btn" data-mood="😫 Tired">😫 Tired</button>
+    </div>
+    <div class="mood-saved" id="moodSaved"></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-card reveal">
+    <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FF6B9D"/>
+            <stop offset="100%" stop-color="#FF8FB1"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="60" cy="60" r="50"/>
+        <circle class="ring-fill" id="ringF" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/>
+      </svg>
+      <div class="ring-center">
+        <span class="ring-pct" id="rPct">0%</span>
+        <span class="ring-sub">done</span>
+      </div>
+    </div>
+    <div class="progress-info">
+      <div class="prog-label">Today's Progress</div>
+      <div class="prog-detail" id="pDetail">0 of 0 habits</div>
+      <div class="mini-bar-wrap"><div class="mini-bar" id="mBar" style="width:0%"></div></div>
+      <div class="prog-quote" id="pQuote">"Every day is a fresh start 🌸"</div>
+    </div>
+  </div>
+
+  <!-- TODAY'S HABITS -->
+  <div class="section reveal">
+    <div class="section-head">
+      <h2 class="section-title">Today's Habits 🌿</h2>
+      <button class="btn-small" onclick="openAdd()">+ Add</button>
+    </div>
+    <div class="habits-today" id="habitsToday"></div>
+  </div>
+
+  <!-- WEEK -->
+  <div class="section reveal">
+    <h2 class="section-title" style="margin-bottom:14px">This Week 📅</h2>
+    <div class="week-grid" id="weekGrid"></div>
+  </div>
+
+  <!-- BADGES -->
+  <div class="section reveal">
+    <h2 class="section-title" style="margin-bottom:14px">Your Badges 🏆</h2>
+    <div class="badges-row" id="badgesRow"></div>
+  </div>
+
+</div>
+
+<!-- ══════════ HABITS PAGE ══════════ -->
+<div class="page" id="page-habits">
+  <div class="page-top reveal">
+    <h2 class="page-title">My Habits 🌿</h2>
+    <button class="btn-pink" onclick="openAdd()">+ New Habit</button>
+  </div>
+  <div class="habits-list" id="habitsList"></div>
+</div>
+
+<!-- ══════════ STATS PAGE ══════════ -->
+<div class="page" id="page-stats">
+  <div class="page-top reveal">
+    <h2 class="page-title">Your Stats ✨</h2>
+  </div>
+  <div class="stats-grid reveal">
+    <div class="stat-card reveal-scale"><span class="stat-icon">🔥</span><span class="stat-val" id="sBest">0</span><span class="stat-lbl">Best Streak</span></div>
+    <div class="stat-card reveal-scale"><span class="stat-icon">✅</span><span class="stat-val" id="sTotal">0</span><span class="stat-lbl">Total Done</span></div>
+    <div class="stat-card reveal-scale"><span class="stat-icon">💪</span><span class="stat-val" id="sRate">0%</span><span class="stat-lbl">Completion Rate</span></div>
+    <div class="stat-card reveal-scale"><span class="stat-icon">🌸</span><span class="stat-val" id="sHabits">0</span><span class="stat-lbl">Active Habits</span></div>
+  </div>
+  <div class="section reveal">
+    <h3 class="section-title" style="margin-bottom:12px">Habit Performance</h3>
+    <div class="perf-list" id="perfList"></div>
+  </div>
+  <div class="section reveal">
+    <h3 class="section-title" style="margin-bottom:12px">30-Day Activity</h3>
+    <div class="heatmap-30" id="heatmap"></div>
+  </div>
+  <div class="section reveal">
+    <h3 class="section-title" style="margin-bottom:12px">Mood History 😊</h3>
+    <div class="mood-history" id="moodHistory"></div>
+  </div>
+</div>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="mOverlay">
+  <div class="modal">
+    <button class="modal-x" id="mClose">✕</button>
+    <div class="modal-title" id="mTitle">New Habit 🌸</div>
+    <div class="form-group">
+      <label class="form-label">Habit Name</label>
+      <input type="text" class="form-input" id="hName" placeholder="e.g. Drink 8 glasses of water" maxlength="50"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Category</label>
+      <div class="pills" id="catPills">
+        <button class="pill active" data-cat="health">💊 Health</button>
+        <button class="pill" data-cat="fitness">🏃 Fitness</button>
+        <button class="pill" data-cat="mind">🧘 Mind</button>
+        <button class="pill" data-cat="study">📚 Study</button>
+        <button class="pill" data-cat="lifestyle">🌿 Lifestyle</button>
+        <button class="pill" data-cat="creative">🎨 Creative</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Emoji</label>
+      <div class="emoji-grid" id="emoGrid">
+        <button class="emo-btn active" data-e="💧">💧</button>
+        <button class="emo-btn" data-e="🏃">🏃</button>
+        <button class="emo-btn" data-e="📚">📚</button>
+        <button class="emo-btn" data-e="🧘">🧘</button>
+        <button class="emo-btn" data-e="🥗">🥗</button>
+        <button class="emo-btn" data-e="😴">😴</button>
+        <button class="emo-btn" data-e="✍️">✍️</button>
+        <button class="emo-btn" data-e="🎨">🎨</button>
+        <button class="emo-btn" data-e="🎵">🎵</button>
+        <button class="emo-btn" data-e="💪">💪</button>
+        <button class="emo-btn" data-e="🌱">🌱</button>
+        <button class="emo-btn" data-e="☕">☕</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Daily Target</label>
+      <div class="counter-wrap">
+        <button class="ctr-btn" id="cMinus">−</button>
+        <span class="ctr-val" id="cVal">1</span>
+        <button class="ctr-btn" id="cPlus">+</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Color</label>
+      <div class="color-row" id="colorRow">
+        <button class="clr-dot active" data-c="#FF6B9D" style="background:#FF6B9D"></button>
+        <button class="clr-dot" data-c="#FF8FB1" style="background:#FF8FB1"></button>
+        <button class="clr-dot" data-c="#C084FC" style="background:#C084FC"></button>
+        <button class="clr-dot" data-c="#FB923C" style="background:#FB923C"></button>
+        <button class="clr-dot" data-c="#34D399" style="background:#34D399"></button>
+        <button class="clr-dot" data-c="#60A5FA" style="background:#60A5FA"></button>
+        <button class="clr-dot" data-c="#FBBF24" style="background:#FBBF24"></button>
+        <button class="clr-dot" data-c="#F87171" style="background:#F87171"></button>
+      </div>
+    </div>
+    <button class="btn-pink full" id="saveBtn">Save Habit 🌸</button>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
